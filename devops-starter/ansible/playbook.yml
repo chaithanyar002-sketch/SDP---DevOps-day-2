@@ -1,0 +1,24 @@
+---
+- name: Set up Docker and run the app
+  hosts: web
+  become: true
+  tasks:
+    - name: Install Docker
+      ansible.builtin.apt:
+        name: docker.io
+        state: present
+        update_cache: true
+
+    - name: Ensure Docker is running
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Run the app container
+      community.docker.docker_container:
+        name: devops-starter
+        image: devops-starter:latest
+        ports:
+          - "5000:5000"
+        state: started
